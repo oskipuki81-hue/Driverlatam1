@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriverLatam1 · Playera Oficial Ferrari 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        :root {
+            --ferrari-rojo: #E60026;
+            --ferrari-negro: #000000;
+            --ferrari-blanco: #FFFFFF;
+            --ferrari-amarillo: #FFD700;
+            --gris-claro: #F8F9FA;
+            --gris-medio: #6C757D;
+            --gris-oscuro: #212529;
+            --sombra: 0 6px 18px rgba(0,0,0,0.08);
+            --sombra-fuerte: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        body {
+            background-color: var(--gris-claro);
+            color: var(--gris-oscuro);
+            line-height: 1.7;
+            padding: 0 15px;
+        }
+
+        .contenedor-principal {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 30px 0;
+        }
+
+        header {
+            background-color: var(--ferrari-negro);
+            color: var(--ferrari-blanco);
+            padding: 35px 25px;
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 5px solid var(--ferrari-rojo);
+            border-radius: 0 0 12px 12px;
+        }
+
+        .nombre-tienda {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--ferrari-rojo);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--ferrari-rojo);
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--ferrari-rojo);
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+        }
+
+        .seccion-producto {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            margin-bottom: 55px;
+        }
+
+        .imagen-producto img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: var(--sombra-fuerte);
+            border: 4px solid var(--ferrari-rojo);
+            margin-bottom: 25px;
+        }
+
+        .datos-producto, .resumen-pedido, .seccion-rastreo, .formulario-compra, .recibo {
+            background-color: var(--ferrari-blanco);
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: var(--sombra);
+            margin-bottom: 55px;
+        }
+
+        .descripcion {
+            margin-bottom: 25px;
+            color: var(--gris-oscuro);
+            line-height: 1.8;
+        }
+
+        .precio-base {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #FFF3F4;
+            border-radius: 8px;
+        }
+
+        .precio-base span {
+            color: var(--ferrari-rojo);
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .grupo-formulario {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--gris-oscuro);
+        }
+
+        select, input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--gris-medio);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--ferrari-rojo);
+        }
+
+        .checkbox-complemento {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 25px 0;
+            padding: 18px;
+            background-color: var(--gris-claro);
+            border-radius: 8px;
+        }
+
+        .boton {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--ferrari-rojo);
+            color: var(--ferrari-blanco);
+            border: none;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 12px;
+        }
+
+        .boton:hover {
+            background-color: #C20020;
+        }
+
+        .boton-secundario {
+            background-color: var(--ferrari-negro);
+            margin-top: 10px;
+        }
+
+        .boton-secundario:hover {
+            background-color: #2D2D2D;
+        }
+
+        .fila-resumen {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--gris-claro);
+        }
+
+        .fila-total {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--ferrari-rojo);
+            margin-top: 15px;
+            border-bottom: none;
+            padding-top: 10px;
+            border-top: 2px solid var(--ferrari-rojo);
+        }
+
+        .aviso-privacidad {
+            font-size: 0.9rem;
+            color: var(--gris-medio);
+            margin-bottom: 20px;
+            padding: 12px;
+            background-color: #FFF9E6;
+            border-radius: 6px;
+        }
+
+        .funciones-adicionales {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .funcion {
+            flex: 1;
+            min-width: 260px;
+            padding: 20px;
+            background-color: var(--gris-claro);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contenedor-mapa {
+            width: 100%;
+            height: 420px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: var(--sombra);
+            border: 2px solid var(--ferrari-rojo);
+        }
+
+        .contenedor-mapa iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .leyenda-ruta {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .punto {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .origen { color: #28A745; }
+        .destino { color: var(--ferrari-rojo); }
+
+        .atribucion-mapa {
+            font-size: 0.8rem;
+            color: var(--gris-medio);
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .info-zonas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .zona {
+            padding: 18px;
+            border-radius: 8px;
+            color: var(--ferrari-blanco);
+            text-align: center;
+        }
+
+        .zona1 { background-color: #28A745; }
+        .zona2 { background-color: #FFC107; color: #212529; }
+        .zona3 { background-color: #DC3545; }
+
+        .campo-rastreo {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .campo-rastreo input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .estado-pedido {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 8px;
+            background-color: var(--gris-claro);
+            display: none;
+        }
+
+        .pie-pagina {
+            text-align: center;
+            padding: 25px;
+            color: var(--gris-medio);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .seccion-producto {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+            .nombre-tienda {
+                font-size: 2rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .info-zonas {
+                grid-template-columns: 1fr;
+            }
+            .contenedor-mapa {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nombre-tienda">DriverLatam1</div>
+        <h1>PLAYERA OFICIAL SCUDERIA FERRARI · TEMPORADA 2026</h1>
+        <p>Licencia oficial · Envíos desde Monterrey, Nuevo León a toda la República Mexicana</p>
+    </header>
+
+    <div class="contenedor-principal">
+        <div class="seccion-producto">
+            <div class="imagen-producto">
+                <img src="https://www.fuelforfans.com/dw/image/v2/BDWJ_PRD/on/demandware.static/-/Sites-master-catalog/default/dwaff35f72/images/large/701232809001_pp_01_pumaferrari.jpg?sw=1600&sh=1600&sm=fit" alt="Playera oficial Ferrari temporada 2026">
+                
+                <div class="funciones-adicionales">
+                    <div class="funcion">
+                        <h3>Pruebala en Realidad Aumentada</h3>
+                        <p>Usa la cámara de tu celular para ver cómo te queda</p>
+                        <button class="boton boton-secundario">Activar AR</button>
+                    </div>
+                    <div class="funcion">
+                        <h3>Consultar Existencias</h3>
+                        <p>Disponibilidad en tiempo real</p>
+                        <button class="boton boton-secundario">Verificar Stock</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="datos-producto">
+                <h2>Características del Producto</h2>
+                <div class="descripcion">
+                    <p>Playera oficial de la Scuderia Ferrari para la temporada 2026, confeccionada en poliéster transpirable con corte deportivo. Incluye todos los logos oficiales de patrocinadores: HP, Shell, Puma, UniCredit y CEVA, además del escudo histórico de Ferrari en pecho y espalda. Producto distribuido exclusivamente por <strong>DriverLatam1</strong>.</p>
+                </div>
+
+                <p class="precio-base">Precio base unitario: <span>$1,799.00 MXN</span> + IVA</p>
+
+                <div class="grupo-formulario">
+                    <label for="cantidad">Cantidad de piezas:</label>
+                    <input type="number" id="cantidad" min="1" value="1" oninput="calcularTotal()">
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="talla">Talla:</label>
+                    <select id="talla" onchange="calcularTotal()">
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="color">Color:</label>
+                    <select id="color" onchange="calcularTotal()">
+                        <option value="rojo">Rojo clásico Ferrari</option>
+                        <option value="negro">Negro mate</option>
+                        <option value="blanco">Blanco</option>
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="cuello">Estilo de cuello:</label>
+                    <select id="cuello" onchange="calcularTotal()">
+                        <option value="redondo">Cuello redondo (sin costo extra)</option>
+                        <option value="v">Cuello en V (+ $30.00 por pieza)</option>
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="manga">Largo de manga:</label>
+                    <select id="manga" onchange="calcularTotal()">
+                        <option value="corta">Manga corta (sin costo extra)</option>
+                        <option value="trescuartos">Manga 3/4 (+ $40.00 por pieza)</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-complemento">
+                    <input type="checkbox" id="agregar-gorra" onchange="calcularTotal()">
+                    <label for="agregar-gorra">Agregar gorra oficial Ferrari <strong>Precio especial: $749.00</strong> (Precio individual: $1,299.00)</label>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="zona-envio">Zona de entrega (desde Monterrey):</label>
+                    <select id="zona-envio" onchange="calcularTotal()">
+                        <option value="1">Zona 1 - Hasta 150 km: $49.00</option>
+                        <option value="2">Zona 2 - 150 a 400 km: $79.00</option>
+                        <option value="3">Zona 3 - Más de 400 km: $119.00</option>
+                    </select>
+                </div>
+
+                <button class="boton" id="btn-comprar" onclick="mostrarFormulario()">COMPRAR AHORA</button>
+            </div>
+        </div>
+
+        <div class="seccion-rastreo">
+            <h2>Ruta de Envío y Rastreo</h2>
+            <p>El envío sale desde nuestro centro de distribución de <strong>DriverLatam1</strong> en Monterrey, Nuevo León. En el mapa se marca el punto de origen y puedes indicar tu destino.</p>
+
+            <div class="leyenda-ruta">
+                <div class="punto origen">🟢 Origen: Monterrey, N.L.</div>
+                <div class="punto destino">🔴 Destino: Tu domicilio</div>
+            </div>
+
+            <div class="contenedor-mapa">
+                <iframe 
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=-101.5%2C24.5%2C-99.5%2C26.5&layer=mapnik&marker=25.6866%2C-100.3161"
+                    title="Ruta desde Monterrey, Nuevo León"
+                    loading="lazy">
+                </iframe>
+            </div>
+            <div class="atribucion-mapa">
+                Datos del mapa © contribuidores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+            </div>
+
+            <div class="info-zonas">
+                <div class="zona zona1">
+                    <strong>Zona 1</strong><br>
+                    Hasta 150 km<br>
+                    Envío: $49.00
+                </div>
+                <div class="zona zona2">
+                    <strong>Zona 2</strong><br>
+                    150 a 400 km<br>
+                    Envío: $79.00
+                </div>
+                <div class="zona zona3">
+                    <strong>Zona 3</strong><br>
+                    Más de 400 km<br>
+                    Envío: $119.00
+                </div>
+            </div>
+
+            <hr style="margin: 30px 0; border-color: var(--gris-claro);">
+
+            <h3>Rastreo de Pedido</h3>
+            <div class="campo-rastreo">
+                <input type="text" id="guia" placeholder="Ingresa tu número de guía">
+                <button class="boton boton-secundario" style="width: auto; padding: 12px 20px;" onclick="rastrearPedido()">Rastrear</button>
+            </div>
+
+            <div class="estado-pedido" id="estado-pedido">
+                <p><strong>Estado:</strong> En camino</p>
+                <p><strong>Punto de salida:</strong> Centro de Distribución DriverLatam1, Monterrey</p>
+                <p><strong>Distancia recorrida:</strong> En cálculo...</p>
+                <p><strong>Entrega estimada:</strong> 2 a 3 días hábiles</p>
+            </div>
+        </div>
+
+        <div class="resumen-pedido">
+            <h2>Resumen del Pedido · DriverLatam1</h2>
+            <div id="contenedor-resumen"></div>
+        </div>
+
+        <div class="formulario-compra" id="formulario-compra" style="display: none;">
+            <h2>Datos de Entrega y Pago · DriverLatam1</h2>
+            <div class="aviso-privacidad">
+                ⚠️ AVISO: Esta información es exclusivamente para fines demostrativos del proyecto. No se almacena ni se comparte con terceros.
+            </div>
+
+            <div class="grupo-formulario">
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre">
+            </div>
+            <div class="grupo-formulario">
+                <label for="direccion">Dirección completa:</label>
+                <input type="text" id="direccion" placeholder="Calle, número, colonia, ciudad y estado">
+            </div>
+            <div class="grupo-formulario">
+                <label for="telefono">Teléfono de contacto:</label>
+                <input type="text" id="telefono">
+            </div>
+            <div class="grupo-formulario">
+                <label for="tarjeta">Número de tarjeta:</label>
+                <input type="text" id="tarjeta" placeholder="XXXX XXXX XXXX XXXX">
+            </div>
+            <div class="grupo-formulario">
+                <label for="vencimiento">Fecha de vencimiento:</label>
+                <input type="text" id="vencimiento" placeholder="MM/AA">
+            </div>
+            <div class="grupo-formulario">
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" placeholder="XXX">
+            </div>
+
+            <button class="boton" onclick="generarRecibo()">CONFIRMAR COMPRA</button>
+            <button class="boton boton-secundario" onclick="ocultarFormulario()">CANCELAR</button>
+        </div>
+
+        <div class="recibo" id="recibo" style="display: none;">
+            <h2>RECIBO DE COMPRA · DriverLatam1</h2>
+            <div id="contenedor-recibo"></div>
+            <button class="boton boton-secundario" onclick="window.print()">IMPRIMIR RECIBO</button>
+        </div>
+
+        <div class="pie-pagina">
+            © 2026 DriverLatam1 · Todos los derechos reservados · Distribuidor autorizado Scuderia Ferrari
+        </div>
+    </div>
+
+    <script>
+        function obtenerDescuento(cantidad) {
+            if (cantidad >= 25) return 0.35;
+            if (cantidad >= 10) return 0.22;
+            if (cantidad >= 5) return 0.12;
+            return 0;
+        }
+
+        function obtenerCostoEnvio(zona, cantidad) {
+            if (cantidad >= 10) return 0;
+            switch(zona) {
+                case '1': return 49;
+                case '2': return 79;
+                case '3': return 119;
+                default: return 0;
+            }
+        }
+
+        function calcularTotal() {
+            const precioBase = 1799;
+            const cantidad = parseInt(document.getElementById('cantidad').value) || 1;
+            const cuello = document.getElementById('cuello').value;
+            const manga = document.getElementById('manga').value;
+            const zona = document.getElementById('zona-envio').value;
+            const agregarGorra = document.getElementById('agregar-gorra').checked;
+
+            let costoEstilo = 0;
+            if (cuello === 'v') costoEstilo += 30;
+            if (manga === 'trescuartos') costoEstilo += 40;
+
+            const descuento = obtenerDescuento(cantidad);
+            const precioConDescuento = (precioBase * (1 - descuento)) + costoEstilo;
+            const subtotal = precioConDescuento * cantidad;
+            const costoGorra = agregarGorra ? 749 : 0;
+            const iva = (subtotal + costoGorra) * 0.16;
+            const envio = obtenerCostoEnvio(zona, cantidad);
+            const total = subtotal + costoGorra + iva + envio;
+
+            const resumen = document.getElementById('contenedor-resumen');
+            resumen.innerHTML = `
+                <div class="fila-resumen">
+                    <span>Precio base unitario:</span>
+                    <span>$${precioBase.toFixed(2)}</span>
+                </div>
+                <div class="fila-resumen">
+                    <span>Descuento por volumen (${(descuento*100).toFixed(0)}%):</span>
+                    <span>- $${(precioBase * descuento * cantidad).toFixed(2)}</span>
+                </div>
+                <div class="fila-resumen">
+                    <span>Ajustes por estilo:</span>
+                    <span>$${(costoEstilo * cantidad).toFixed(2)}</span>
+                </div>
+                <div class="fila-resumen">
+                    <span>Subtotal prendas (${cantidad} piezas):</span>
+                    <span>$${subtotal.toFixed(2)}</span>
+                </div>
+                ${agregarGorra ? `<div class="fila-resumen"><span>Gorra oficial (precio especial):</span><span>$749.00</span></div>` : ''}
+                <div class="fila-resumen">
+                    <span>IVA 16%:</span>
+                    <span>$${iva.toFixed(2)}</span>
+                </div>
+                <div class="fila-resumen">
+                    <span>Costo de envío:</span>
+                    <span>${envio === 0 ? 'GRATIS' : '$' + envio.toFixed(2)}</span>
+                </div>
+                <div class="fila-resumen fila-total">
+                    <span>TOTAL A PAGAR:</span>
+                    <span>$${total.toFixed(2)} MXN</span>
+                </div>
+            `;
+        }
+
+        function mostrarFormulario() {
+            document.getElementById('formulario-compra').style.display = 'block';
+            document.getElementById('recibo').style.display = 'none';
+            window.scrollTo({top: document.getElementById('formulario-compra').offsetTop - 30, behavior: 'smooth'});
+        }
+
+        function ocultarFormulario() {
+            document.getElementById('formulario-compra').style.display = 'none';
+        }
+
+        function generarRecibo() {
+            calcularTotal();
+            document.getElementById('formulario-compra').style.display = 'none';
+            document.getElementById('recibo').style.display = 'block';
+            window.scrollTo({top: document.getElementById('recibo').offsetTop - 30, behavior: 'smooth'});
+        }
+
+        function rastrearPedido() {
+            const guia = document.getElementById('guia').value.trim();
+            const estado = document.getElementById('estado-pedido');
+            if(guia === '') {
+                alert('Por favor ingresa un número de guía');
+                return;
+            }
+            estado.style.display = 'block';
+            estado.innerHTML = `
+                <p><strong>Número de guía:</strong> ${guia}</p>
+                <p><strong>Tienda:</strong> DriverLatam1</p>
+                <p><strong>Estado:</strong> En camino</p>
+                <p><strong>Punto de salida:</strong> Centro de Distribución Monterrey, N.L.</p>
+                <p><strong>Distancia recorrida:</strong> En cálculo según destino</p>
+                <p><strong>Entrega estimada:</strong> 2 a 3 días hábiles</p>
+            `;
+        }
+
+        window.addEventListener('load', calcularTotal);
+    </script>
+</body>
+</html>
